@@ -1,0 +1,17 @@
+const express = require('express');
+const {
+  createActivity,
+  getActivities,
+  getActivityById,
+  updateActivity,
+  deleteActivity,
+} = require('../controllers/activityController');
+const { protect } = require('../middleware/authMiddleware');
+
+const router = express.Router();
+
+router.use(protect);
+router.route('/').get(getActivities).post(createActivity);
+router.route('/:id').get(getActivityById).put(updateActivity).delete(deleteActivity);
+
+module.exports = router;
